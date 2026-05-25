@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programma — Laura &amp; Matteo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/thin/style.css">
+<style>
+.lang-switch{display:flex;align-items:center;gap:4px;margin-left:1.5rem;flex-shrink:0}
+.lang-btn{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.1em;background:none;border:none;cursor:pointer;padding:4px 7px;border-radius:3px;color:var(--mid);transition:color .2s,background .2s;line-height:1}
+.lang-btn.active{color:var(--sage-dk);background:var(--sage-lt)}
+.lang-btn:hover:not(.active){color:var(--dark)}
+.lang-sep{font-size:10px;color:var(--border)}
+
+/* ── TIMELINE ── */
+.tl-section{padding:2.5rem 0 6rem;background:var(--cream)}
+.tl-list{display:flex;flex-direction:column;align-items:center;margin:0 auto;padding:0 2rem}
+
+.tl-item{
+  display:grid;
+  grid-template-columns:90px 76px 180px;
+  align-items:center;
+  gap:1.25rem;
+  padding:1.5rem 0;
+  position:relative;
+  width:fit-content;
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.tl-item:last-child::after{display:none}
+.tl-item::after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:50%;transform:translateX(-50%);
+  height:1px;
+  width:0;
+  background:linear-gradient(to right,transparent,rgba(200,180,122,.6) 30%,rgba(200,180,122,.6) 70%,transparent);
+  transition:width .7s ease .1s;
+}
+.tl-item.tl-visible{opacity:1;transform:translateY(0)}
+.tl-item.tl-visible::after{width:min(320px,80vw)}
+
+.tl-item-time{
+  font-family:'Jost',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.15em;
+  color:#a8894e;
+  text-align:right;
+}
+
+.tl-item-icon{
+  width:76px;height:76px;
+  border-radius:50%;
+  background:var(--warm);
+  border:1px solid var(--gold-lt);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--sage-dk);
+  font-size:34px;
+  transition:background .25s,border-color .25s;
+}
+.tl-item:hover .tl-item-icon{
+  background:var(--sage-lt);
+  border-color:var(--sage);
+}
+
+.tl-item-label{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.65rem;
+  font-weight:300;
+  font-style:italic;
+  color:#2a2620;
+  line-height:1.2;
+  text-align:left;
+}
+
+@media(max-width:480px){
+  .tl-list{padding:0 1rem}
+  .tl-item{grid-template-columns:70px 62px 140px;gap:.85rem;padding:1.15rem 0}
+  .tl-item-label{font-size:1.3rem}
+  .tl-item-time{font-size:12px;letter-spacing:.1em}
+  .tl-item-icon{width:62px;height:62px;font-size:28px}
+}</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">L &amp; M</a>
+    <ul class="nav-links">
+      <li><a href="index.html#evento" data-it="L'evento" data-en="The Event">L'evento</a></li>
+      <li><a href="index.html#rsvp">RSVP</a></li>
+      <li><a href="index.html#regalo" data-it="Regalo" data-en="Gift">Regalo</a></li>
+      <li><a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a></li>
+      <li><a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a></li>
+      <li><a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a></li>
+    </ul>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html#evento" data-it="L'evento" data-en="The Event">L'evento</a>
+    <a href="index.html#rsvp">RSVP</a>
+    <a href="index.html#regalo" data-it="Regalo" data-en="Gift">Regalo</a>
+    <a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a>
+    <a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a>
+    <a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a>
+    <div class="lang-switch" style="margin-left:0;margin-top:.5rem">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <img class="bot bot--tl" src="img/floral_br.png" alt="" aria-hidden="true">
+  <img class="bot bot--br" src="img/floral_br.png" alt="" aria-hidden="true">
+  <a href="index.html" class="page-hero-back" data-it="← Torna alla home" data-en="← Back to home">← Torna alla home</a>
+  <p class="section-tag" data-it="19 · Settembre · 2026" data-en="19th · September · 2026">19 · Settembre · 2026</p>
+  <h1 class="section-title" data-it="Programma della giornata" data-en="Day Schedule">Programma della giornata</h1>
+</div>
+
+<section class="tl-section">
+  <div class="tl-list">
+
+    <div class="tl-item">
+      <span class="tl-item-time">16:00</span>
+      <span class="tl-item-icon">
+        <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="18" cy="26" r="9"/>
+          <circle cx="30" cy="26" r="9"/>
+          <path d="M22.5 19.5 Q24 17 25.5 19.5" stroke-width="1.2" opacity="0.7"/>
+        </svg>
+      </span>
+      <span class="tl-item-label" data-it="Il nostro Sì" data-en="Our I Do">Il nostro Sì</span>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-item-time">18:45</span>
+      <i class="tl-item-icon ph-thin ph-champagne" aria-hidden="true"></i>
+      <span class="tl-item-label" data-it="Welcome Drink" data-en="Welcome Drink">Welcome Drink</span>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-item-time">19:30</span>
+      <i class="tl-item-icon ph-thin ph-martini" aria-hidden="true"></i>
+      <span class="tl-item-label" data-it="Aperitivo" data-en="Aperitif">Aperitivo</span>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-item-time">21:00</span>
+      <i class="tl-item-icon ph-thin ph-fork-knife" aria-hidden="true"></i>
+      <span class="tl-item-label" data-it="Cena" data-en="Dinner">Cena</span>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-item-time">23:00</span>
+      <i class="tl-item-icon ph-thin ph-cake" aria-hidden="true"></i>
+      <span class="tl-item-label" data-it="Taglio Torta" data-en="Cake Cutting">Taglio Torta</span>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-item-time">23:30</span>
+      <i class="tl-item-icon ph-thin ph-disco-ball" aria-hidden="true"></i>
+      <span class="tl-item-label" data-it="Party!" data-en="Party!">Party!</span>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+  <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+</svg>
+  <p class="footer-names">Laura &amp; Matteo</p>
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+  <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+</svg>
+  <p class="footer-date" data-it="19 SETTEMBRE 2026" data-en="19th SEPTEMBER 2026">19 SETTEMBRE 2026</p>
+</footer>
+
+<script src="main.js"></script>
+<script src="lang.js"></script>
+<script>
+(function(){
+  const items = document.querySelectorAll('.tl-item');
+  // Stagger: ogni elemento ha un delay crescente
+  items.forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.12) + 's';
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        // Trigger stagger dalla sezione — aggiunge visible a tutti con delay
+        items.forEach(el => el.classList.add('tl-visible'));
+        observer.disconnect();
+      }
+    });
+  }, {threshold:0.05});
+  // Osserva il primo elemento
+  if(items[0]) observer.observe(items[0]);
+})();
+</script>
+</body>
+</html>

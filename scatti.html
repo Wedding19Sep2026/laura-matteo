@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I vostri scatti — Laura &amp; Matteo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lang-switch{display:flex;align-items:center;gap:4px;margin-left:1.5rem;flex-shrink:0}
+.lang-btn{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.1em;background:none;border:none;cursor:pointer;padding:4px 7px;border-radius:3px;color:var(--mid);transition:color .2s,background .2s;line-height:1}
+.lang-btn.active{color:var(--sage-dk);background:var(--sage-lt)}
+.lang-btn:hover:not(.active){color:var(--dark)}
+.lang-sep{font-size:10px;color:var(--border)}
+
+/* ── QR SECTION ── */
+.qr-section{padding:4rem 0 5rem;background:var(--cream)}
+.qr-wrap{max-width:520px;margin:0 auto;padding:0 1.5rem;text-align:center}
+
+.qr-intro{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;font-weight:300;color:var(--mid);line-height:1.9;margin-bottom:2.5rem}
+
+.qr-box{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:2.5rem 2rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1.5rem;
+  margin-bottom:2rem;
+  position:relative;
+}
+.qr-box-corner{position:absolute;width:16px;height:16px;pointer-events:none}
+.qr-box-corner--tl{top:-1px;left:-1px;border-top:1.5px solid var(--gold);border-left:1.5px solid var(--gold)}
+.qr-box-corner--tr{top:-1px;right:-1px;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold)}
+.qr-box-corner--bl{bottom:-1px;left:-1px;border-bottom:1.5px solid var(--gold);border-left:1.5px solid var(--gold)}
+.qr-box-corner--br{bottom:-1px;right:-1px;border-bottom:1.5px solid var(--gold);border-right:1.5px solid var(--gold)}
+
+.qr-code-wrap{
+  width:180px;height:180px;
+  background:var(--warm);
+  border:1px solid var(--border);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--mid);
+  font-size:11px;
+  font-family:'Jost',sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  flex-direction:column;
+  gap:.5rem;
+}
+.qr-code-wrap svg{opacity:.3}
+.qr-label{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}
+
+.qr-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Jost',sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  background:var(--sage-dk);color:#fff;
+  padding:.85rem 2rem;border-radius:4px;
+  transition:background .2s;
+}
+.qr-btn:hover{background:var(--sage)}
+
+.qr-note{font-family:'Cormorant Garamond',Georgia,serif;font-size:1rem;font-weight:300;font-style:italic;color:var(--mid);line-height:1.8;margin-top:.5rem}
+
+.qr-steps{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;text-align:left}
+.qr-step{display:flex;align-items:flex-start;gap:1rem}
+.qr-step-num{
+  width:28px;height:28px;flex-shrink:0;
+  border-radius:50%;border:1px solid var(--gold-lt);
+  background:var(--warm);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Jost',sans-serif;font-size:11px;font-weight:500;
+  color:var(--gold);margin-top:2px;
+}
+.qr-step-text{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;font-weight:300;color:var(--mid);line-height:1.7}
+.qr-step-text strong{font-weight:400;color:var(--dark)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">L &amp; M</a>
+    <ul class="nav-links">
+      <li><a href="index.html#evento" data-it="L'evento" data-en="The Event">L'evento</a></li>
+      <li><a href="index.html#rsvp">RSVP</a></li>
+      <li><a href="index.html#regalo" data-it="Regalo" data-en="Gift">Regalo</a></li>
+      <li><a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a></li>
+      <li><a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a></li>
+      <li><a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a></li>
+      <li><a href="scatti.html" data-it="I vostri scatti" data-en="Your shots">I vostri scatti</a></li>
+    </ul>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html#evento" data-it="L'evento" data-en="The Event">L'evento</a>
+    <a href="index.html#rsvp">RSVP</a>
+    <a href="index.html#regalo" data-it="Regalo" data-en="Gift">Regalo</a>
+    <a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a>
+    <a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a>
+    <a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a>
+    <a href="scatti.html" data-it="I vostri scatti" data-en="Your shots">I vostri scatti</a>
+    <div class="lang-switch" style="margin-left:0;margin-top:.5rem">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <img class="bot bot--tl" src="img/floral_br.png" alt="" aria-hidden="true">
+  <img class="bot bot--br" src="img/floral_br.png" alt="" aria-hidden="true">
+  <a href="index.html" class="page-hero-back" data-it="← Torna alla home" data-en="← Back to home">← Torna alla home</a>
+  <p class="section-tag" data-it="Condividi i tuoi ricordi" data-en="Share your memories">Condividi i tuoi ricordi</p>
+  <h1 class="section-title" data-it="I vostri scatti" data-en="Your shots">I vostri scatti</h1>
+</div>
+
+<section class="qr-section reveal">
+  <div class="qr-wrap">
+
+    <p class="qr-intro" data-it="Avete catturato un momento speciale? Condividete le vostre foto con noi — ogni scatto è un ricordo prezioso che vogliamo conservare insieme a voi." data-en="Did you capture a special moment? Share your photos with us — every shot is a precious memory we want to keep alongside you.">
+      Avete catturato un momento speciale? Condividete le vostre foto con noi — ogni scatto è un ricordo prezioso che vogliamo conservare insieme a voi.
+    </p>
+
+    <div class="qr-box">
+      <div class="qr-box-corner qr-box-corner--tl"></div>
+      <div class="qr-box-corner qr-box-corner--tr"></div>
+      <div class="qr-box-corner qr-box-corner--bl"></div>
+      <div class="qr-box-corner qr-box-corner--br"></div>
+
+      <p class="qr-label" data-it="Scannerizza per caricare" data-en="Scan to upload">Scannerizza per caricare</p>
+
+      <div class="qr-code-wrap">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          <rect x="5" y="5" width="3" height="3" fill="currentColor"/><rect x="16" y="5" width="3" height="3" fill="currentColor"/><rect x="5" y="16" width="3" height="3" fill="currentColor"/>
+          <path d="M14 14h2v2h-2zM18 14h3M18 18v3M14 18h2v2"/><rect x="20" y="20" width="1" height="1" fill="currentColor"/>
+        </svg>
+        <span data-it="QR code disponibile il giorno del matrimonio" data-en="QR code available on the wedding day">QR code disponibile<br>il giorno del matrimonio</span>
+      </div>
+
+      <a href="INSERIRE_LINK_GOOGLE_PHOTOS" target="_blank" class="qr-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span data-it="Carica le tue foto" data-en="Upload your photos">Carica le tue foto</span>
+      </a>
+
+      <p class="qr-note" data-it="Non serve un account Google — chiunque con il link può caricare le proprie foto." data-en="No Google account needed — anyone with the link can upload their photos.">
+        Non serve un account Google — chiunque con il link può caricare le proprie foto.
+      </p>
+    </div>
+
+    <div class="qr-steps">
+      <div class="qr-step">
+        <div class="qr-step-num">1</div>
+        <p class="qr-step-text" data-it="<strong>Scannerizza il QR code</strong> con la fotocamera del tuo telefono oppure clicca il tasto qui sopra." data-en="<strong>Scan the QR code</strong> with your phone camera or tap the button above."><strong>Scannerizza il QR code</strong> con la fotocamera del tuo telefono oppure clicca il tasto qui sopra.</p>
+      </div>
+      <div class="qr-step">
+        <div class="qr-step-num">2</div>
+        <p class="qr-step-text" data-it="Si aprirà l'album Google Photos condiviso del nostro matrimonio." data-en="The shared Google Photos album for our wedding will open.">Si aprirà l'album Google Photos condiviso del nostro matrimonio.</p>
+      </div>
+      <div class="qr-step">
+        <div class="qr-step-num">3</div>
+        <p class="qr-step-text" data-it="<strong>Carica le tue foto</strong> — e goditi anche quelle degli altri ospiti!" data-en="<strong>Upload your photos</strong> — and enjoy those from the other guests too!"><strong>Carica le tue foto</strong> — e goditi anche quelle degli altri ospiti!</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+    <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+    <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  </svg>
+  <p class="footer-names">Laura &amp; Matteo</p>
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+    <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+    <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  </svg>
+  <p class="footer-date" data-it="19 SETTEMBRE 2026" data-en="19 SEPTEMBER 2026">19 SETTEMBRE 2026</p>
+</footer>
+
+<script src="main.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

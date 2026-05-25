@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura &amp; Matteo — Save the Date</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sage:#6b8f73;--sage-lt:#b8cebb;--sage-dk:#3a5240;
+  --gold:#a8894e;--gold-lt:#ddd0a8;--gold-dk:#7a6030;
+  --cream:#faf8f4;--warm:#f2ede3;--dark:#2a2620;--mid:#6b6050;
+  --border:rgba(168,137,78,.18);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+  --script:'Great Vibes',cursive;
+  --nav-h:64px;--r:4px;
+
+  /* TYPE SCALE — base 17px, generous throughout */
+  --text-xs:   13px;   /* fine print, note */
+  --text-sm:   14px;   /* label, tag */
+  --text-base: 17px;   /* body */
+  --text-md:   19px;   /* sub-headings, event info */
+  --text-lg:   22px;   /* section intros */
+  --text-xl:   clamp(28px, 4vw, 36px);  /* section titles */
+  --text-hero: clamp(58px, 11vw, 88px); /* names only */
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--dark);line-height:1.75;font-size:var(--text-base)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── TYPOGRAPHY ── */
+.section-tag{
+  font-size:var(--text-sm);
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:.9rem;
+  display:block;
+}
+.section-tag--light{color:var(--gold-lt)}
+
+.section-title{
+  font-family:var(--serif);
+  font-size:var(--text-xl);
+  font-weight:300;
+  line-height:1.15;
+  margin-bottom:1.5rem;
+  color:var(--dark);
+}
+.section-title--light{color:#fff}
+
+/* ── LAYOUT ── */
+.container{width:100%;max-width:1100px;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
+.container--narrow{max-width:720px}
+.section{padding:5rem 0}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,248,244,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 2px 24px rgba(42,38,32,.07)}
+.nav-inner{display:flex;align-items:center;height:var(--nav-h);padding:0 clamp(1rem,4vw,2rem);gap:2rem}
+.nav-logo{font-family:var(--script);font-size:1.8rem;color:var(--sage-dk);flex-shrink:0;line-height:1}
+.nav-links{display:flex;list-style:none;gap:1.75rem;margin-left:auto}
+.nav-links a{font-size:var(--text-xs);font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);transition:color .2s}
+.nav-links a:hover{color:var(--sage-dk)}
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;margin-left:auto;padding:6px}
+.nav-burger span{display:block;width:24px;height:1.5px;background:var(--dark)}
+.nav-mobile{display:none;flex-direction:column;background:var(--cream);border-top:1px solid var(--border);padding:1.5rem clamp(1rem,5vw,2rem);gap:1rem}
+.nav-mobile.open{display:flex}
+.nav-mobile a{font-size:var(--text-sm);letter-spacing:.08em;text-transform:uppercase;color:var(--mid);padding:.35rem 0}
+
+/* botanical positioning hook */
+.botanical{position:absolute;pointer-events:none;z-index:0}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:var(--cream);padding-top:var(--nav-h)}
+.hero .botanical--tl{top:0;left:0;width:min(300px,45vw)}
+.hero .botanical--br{bottom:0;right:0;width:min(300px,45vw);transform:rotate(180deg)}
+.hero .botanical--tr{top:-10px;right:-10px;width:min(180px,28vw);transform:scaleX(-1);opacity:.6}
+.hero-gold-dust{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:2rem clamp(1rem,6vw,3rem);animation:fadeUp .9s ease both}
+.hero-pre{font-size:var(--text-sm);font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.hero-names{font-family:var(--script);font-size:clamp(72px,14vw,130px);font-weight:400;line-height:1;color:var(--dark);letter-spacing:.01em;display:flex;flex-direction:column;align-items:center}
+.hero-amp{font-family:var(--script);font-size:.55em;color:var(--sage);display:block;line-height:1.2}
+.hero-rule{width:1px;height:52px;background:var(--gold-lt);margin:12px auto}
+.hero-date{font-size:var(--text-md);font-weight:300;letter-spacing:.25em;color:var(--mid)}
+.hero-sub{font-family:var(--serif);font-size:var(--text-lg);font-weight:300;font-style:italic;color:var(--mid);margin-top:4px}
+.btn-primary{display:inline-block;font-family:var(--sans);font-size:var(--text-sm);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--sage-dk);padding:1rem 2.5rem;border-radius:var(--r);border:none;cursor:pointer;margin-top:1.5rem;transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.btn-primary:hover{background:var(--sage);transform:translateY(-2px)}
+
+/* ── INTRO ── */
+.intro{background:var(--warm);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4.5rem 0;text-align:center}
+.intro-quote{font-family:var(--serif);font-size:var(--text-lg);font-weight:300;font-style:italic;color:var(--mid);line-height:1.7;max-width:640px;margin:0 auto .75rem}
+.intro-sposamo{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2rem);font-weight:400;font-style:italic;color:var(--dark);margin:2.25rem auto;max-width:640px;text-align:center}
+.intro-sig{font-family:var(--script);font-size:1.9rem;color:var(--gold)}
+
+/* ── EVENTO ── */
+.evento{background:var(--cream);padding:5rem 0;text-align:center}
+.evento>.container{display:flex;flex-direction:column;align-items:center}
+.evento-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:0;width:100%;max-width:640px;margin:0 auto 2.5rem;align-items:center}
+.evento-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2rem 1.25rem}
+.evento-gem{font-size:16px;color:var(--gold);margin-bottom:4px}
+.evento-tipo{font-size:var(--text-sm);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-dk)}
+.evento-orario{font-family:var(--serif);font-size:clamp(2.2rem,6vw,3rem);font-weight:300;color:var(--dark);line-height:1;margin:6px 0}
+.evento-luogo{font-family:var(--serif);font-size:var(--text-md);font-weight:400;color:var(--dark)}
+.evento-indirizzo{font-size:var(--text-sm);font-weight:300;color:var(--mid)}
+.evento-sep{width:1px;height:100px;background:linear-gradient(to bottom,transparent,#c8b47a,transparent);align-self:center}
+.evento-sub-links{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center}
+.link-arrow{font-size:var(--text-sm);font-weight:400;letter-spacing:.05em;color:var(--sage-dk);border-bottom:1px solid var(--sage-lt);padding-bottom:3px;transition:color .2s,border-color .2s}
+.link-arrow:hover{color:var(--gold-dk);border-color:var(--gold)}
+
+/* ── RSVP ── */
+.rsvp{position:relative;background:var(--sage-dk);padding:5rem 0;text-align:center;overflow:hidden}
+.rsvp .botanical--l{left:-80px;top:-60px;width:280px;opacity:.12}
+.rsvp .botanical--r{right:-80px;bottom:-60px;width:280px;transform:rotate(180deg);opacity:.12}
+.rsvp>.container{position:relative;z-index:1}
+.rsvp-sub{font-size:var(--text-base);font-weight:300;color:rgba(255,255,255,.75);margin-bottom:2.25rem;line-height:1.9}
+.rsvp-sub strong{color:#fff;font-weight:500}
+.rsvp-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.btn-rsvp{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:var(--text-sm);font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:1rem 2rem;border-radius:var(--r);border:none;cursor:pointer;transition:opacity .2s,transform .15s;-webkit-tap-highlight-color:transparent;min-height:52px}
+.btn-rsvp:hover{opacity:.9;transform:translateY(-2px)}
+.btn-rsvp--form{background:#fff;color:var(--sage-dk)}
+.btn-rsvp--wa{background:#25D366;color:#fff}
+.rsvp-note{font-size:var(--text-sm);color:rgba(255,255,255,.5);font-weight:300;font-style:italic}
+
+/* ── REGALO ── */
+.regalo{background:var(--warm);padding:5rem 0;text-align:center;border-top:1px solid var(--border)}
+.regalo>.container{display:flex;flex-direction:column;align-items:center}
+.regalo-intro{font-family:var(--serif);font-size:var(--text-md);font-weight:300;color:var(--mid);line-height:1.9;margin-bottom:2rem}
+.regalo-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:2rem 2.25rem;width:100%;max-width:480px;text-align:left;display:flex;flex-direction:column;gap:16px}
+.regalo-row{display:flex;flex-direction:column;gap:5px;padding-bottom:16px;border-bottom:1px solid rgba(168,137,78,.15)}
+.regalo-row:last-of-type{border-bottom:none;padding-bottom:0}
+.regalo-label{font-size:var(--text-xs);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.regalo-value{font-family:var(--serif);font-size:var(--text-md);font-weight:400;color:var(--dark)}
+.regalo-iban{font-family:var(--sans);font-size:var(--text-base);letter-spacing:.06em;color:var(--dark)}
+.btn-copy{align-self:flex-end;font-family:var(--sans);font-size:var(--text-xs);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-dk);background:transparent;border:1px solid var(--sage-lt);padding:9px 18px;border-radius:var(--r);cursor:pointer;transition:background .2s,color .2s;min-height:40px}
+.btn-copy:hover{background:var(--sage-lt)}
+.btn-copy.copied{color:var(--gold-dk);border-color:var(--gold-lt)}
+
+/* ── FOOTER ── */
+.footer{background:var(--dark);text-align:center;padding:4rem 1.5rem;overflow:hidden}
+.footer-names{font-family:var(--script);font-size:2.8rem;color:var(--gold-lt);margin-bottom:.4rem}
+.footer-date{font-size:var(--text-sm);font-weight:300;letter-spacing:.25em;color:rgba(255,255,255,.3);margin-bottom:1.75rem}
+.footer-nav{display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap}
+.footer-nav a{font-size:var(--text-sm);font-weight:300;letter-spacing:.06em;color:rgba(255,255,255,.45);transition:color .2s}
+.footer-nav a:hover{color:var(--gold-lt)}
+.footer-nav span{color:rgba(255,255,255,.15);font-size:10px}
+
+/* ── SECONDARY PAGES ── */
+.page-hero{background:var(--warm);padding:calc(var(--nav-h) + 3.5rem) clamp(1.25rem,5vw,2.5rem) 3.5rem;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.page-hero .botanical--tl{top:0;left:0;width:200px;opacity:.5}
+.page-hero .botanical--br{bottom:0;right:0;width:160px;transform:rotate(180deg);opacity:.4}
+.page-hero-back{display:inline-flex;align-items:center;gap:.4rem;font-size:var(--text-sm);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-dk);margin-bottom:1.5rem;border-bottom:1px solid var(--sage-lt);padding-bottom:3px}
+.page-hero-sub{font-family:var(--serif);font-size:var(--text-md);font-weight:300;color:var(--mid);margin-top:.75rem;font-style:italic}
+.page-section{padding:4.5rem 0}
+.page-section+.page-section{border-top:1px solid var(--border)}
+
+/* ── TABLET (≤900px) ── */
+@media(max-width:900px){
+  .nav-links{gap:1.25rem}
+  .nav-links a{font-size:12px}
+}
+
+/* ── MOBILE (≤680px) ── */
+@media(max-width:680px){
+  :root{
+    --text-xs:   14px;
+    --text-sm:   15px;
+    --text-base: 17px;
+    --text-md:   20px;
+    --text-lg:   23px;
+    --text-xl:   clamp(26px,7vw,32px);
+  }
+
+  /* nav */
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+
+  /* sections */
+  .section{padding:3.5rem 0}
+  .page-section{padding:3rem 0}
+
+  /* hero */
+  .hero-content{gap:6px;padding:1.5rem 1.25rem}
+  .hero-pre{font-size:13px;letter-spacing:.15em}
+  .hero-rule{height:36px;margin:8px auto}
+  .btn-primary{width:100%;max-width:320px;text-align:center;padding:1.1rem 2rem}
+
+  /* intro */
+  .intro{padding:3rem 0}
+  .intro-quote{font-size:clamp(1.15rem,5vw,1.35rem);line-height:1.85}
+
+  /* evento — stack verticale */
+  .evento-grid{
+    grid-template-columns:1fr;
+    max-width:340px;
+  }
+  .evento-sep{
+    width:50px;height:1px;
+    background:linear-gradient(to right,transparent,#c8b47a,transparent);
+    margin:0 auto;
+    justify-self:center;
+  }
+  .evento-card{padding:1.5rem .5rem}
+  .evento-sub-links{flex-direction:column;align-items:center;gap:1.25rem}
+  .link-arrow{font-size:var(--text-sm);padding:.5rem 0}
+
+  /* rsvp */
+  .rsvp-actions{flex-direction:column;align-items:center;gap:12px}
+  .btn-rsvp{width:100%;max-width:320px;justify-content:center;padding:1.1rem 2rem}
+
+  /* regalo */
+  .regalo-box{padding:1.5rem 1.25rem}
+  .btn-copy{align-self:stretch;text-align:center}
+
+  /* footer */
+  .footer{padding:3rem 1rem}
+  .footer-nav{gap:.6rem}
+
+  /* page hero */
+  .page-hero{padding:calc(var(--nav-h) + 2.5rem) 1.25rem 2.5rem}
+  .page-hero .botanical--tl{width:140px}
+  .page-hero .botanical--br{width:110px}
+}
+
+/* ── SMALL MOBILE (≤380px) ── */
+@media(max-width:380px){
+  :root{--text-hero:clamp(48px,13vw,58px)}
+  .hero-names{font-size:clamp(58px,16vw,80px)}
+  .nav-inner{padding:0 1rem}
+  .hero-sub{font-size:1.1rem}
+}
+
+/* ── INFO PAGES SECTION ── */
+.info-pages{background:var(--cream);padding:5rem 0;border-top:1px solid var(--border)}
+.info-pages>.container{display:flex;flex-direction:column;align-items:center}
+.info-pages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;width:100%;margin-top:.5rem}
+
+.info-card{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:.85rem;padding:2.5rem 1.75rem;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  transition:box-shadow .25s,transform .25s,border-color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.info-card:hover{
+  box-shadow:0 8px 32px rgba(42,38,32,.09);
+  transform:translateY(-3px);
+  border-color:var(--sage-lt);
+}
+
+.info-card-icon{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--warm);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--sage-dk);
+  border:1px solid var(--sage-lt);
+  flex-shrink:0;
+  transition:background .25s,border-color .25s;
+}
+.info-card:hover .info-card-icon{background:var(--sage-lt);border-color:var(--sage)}
+
+.info-card-title{
+  font-family:var(--serif);
+  font-size:var(--text-xl);
+  font-weight:300;
+  color:var(--dark);
+  line-height:1.1;
+}
+
+.info-card-desc{
+  font-size:var(--text-sm);
+  font-weight:300;
+  color:var(--mid);
+  line-height:1.75;
+  flex:1;
+}
+
+.info-card-cta{
+  font-size:var(--text-xs);
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sage-dk);
+  border-bottom:1px solid var(--sage-lt);
+  padding-bottom:3px;
+  margin-top:.25rem;
+  transition:color .2s,border-color .2s;
+}
+.info-card:hover .info-card-cta{color:var(--gold-dk);border-color:var(--gold)}
+
+@media(max-width:680px){
+  .info-pages-grid{grid-template-columns:1fr;gap:1rem;max-width:360px}
+  .info-card{flex-direction:row;text-align:left;padding:1.5rem;gap:1.25rem;align-items:flex-start}
+  .info-card-icon{width:52px;height:52px;flex-shrink:0}
+  .info-card-icon svg{width:24px;height:24px}
+  .info-card-title{font-size:clamp(1.3rem,5vw,1.6rem)}
+  .info-card-cta{display:none}
+}
+
+.evento-icon{
+  width:72px;height:72px;
+  border-radius:50%;
+  background:var(--warm);
+  border:1px solid var(--gold-lt);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--sage-dk);
+  margin-bottom:6px;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">L &amp; M</a>
+    <ul class="nav-links">
+      <li><a href="#evento">L'evento</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+      <li><a href="#regalo">Regalo</a></li>
+      <li><a href="#info">Info</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#evento">L'evento</a>
+    <a href="#rsvp">RSVP</a>
+    <a href="#regalo">Regalo</a>
+    <a href="#info">Info</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <svg class="botanical botanical--tl" viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="52" cy="36" rx="36" ry="20" fill="#7a9e87" opacity=".55" transform="rotate(-38 52 36)"/>
+    <ellipse cx="95" cy="58" rx="44" ry="22" fill="#6b8f73" opacity=".45" transform="rotate(-22 95 58)"/>
+    <ellipse cx="38" cy="78" rx="30" ry="17" fill="#7a9e87" opacity=".38" transform="rotate(-50 38 78)"/>
+    <ellipse cx="140" cy="72" rx="38" ry="20" fill="#6b8f73" opacity=".40" transform="rotate(-10 140 72)"/>
+    <ellipse cx="72" cy="108" rx="40" ry="21" fill="#7a9e87" opacity=".32" transform="rotate(-28 72 108)"/>
+    <ellipse cx="170" cy="100" rx="34" ry="18" fill="#8faa8f" opacity=".30" transform="rotate(5 170 100)"/>
+    <ellipse cx="110" cy="140" rx="36" ry="19" fill="#7a9e87" opacity=".25" transform="rotate(-18 110 140)"/>
+    <path d="M10 10 Q80 60 140 130" stroke="#5a7a60" stroke-width="1.5" fill="none" opacity=".4"/>
+    <path d="M30 8 Q100 50 190 110" stroke="#5a7a60" stroke-width="1" fill="none" opacity=".25"/>
+    <circle cx="185" cy="48" r="3.5" fill="#b89a5a" opacity=".55"/>
+    <circle cx="205" cy="62" r="2.2" fill="#b89a5a" opacity=".45"/>
+    <circle cx="218" cy="44" r="2.8" fill="#b89a5a" opacity=".4"/>
+    <circle cx="195" cy="78" r="1.8" fill="#b89a5a" opacity=".35"/>
+    <circle cx="228" cy="75" r="1.5" fill="#b89a5a" opacity=".3"/>
+    <circle cx="170" cy="38" r="2" fill="#c8aa6a" opacity=".38"/>
+    <circle cx="240" cy="88" r="1.2" fill="#b89a5a" opacity=".28"/>
+  </svg>
+  <svg class="botanical botanical--br" viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="52" cy="36" rx="36" ry="20" fill="#7a9e87" opacity=".55" transform="rotate(-38 52 36)"/>
+    <ellipse cx="95" cy="58" rx="44" ry="22" fill="#6b8f73" opacity=".45" transform="rotate(-22 95 58)"/>
+    <ellipse cx="38" cy="78" rx="30" ry="17" fill="#7a9e87" opacity=".38" transform="rotate(-50 38 78)"/>
+    <ellipse cx="140" cy="72" rx="38" ry="20" fill="#6b8f73" opacity=".40" transform="rotate(-10 140 72)"/>
+    <ellipse cx="72" cy="108" rx="40" ry="21" fill="#7a9e87" opacity=".32" transform="rotate(-28 72 108)"/>
+    <ellipse cx="170" cy="100" rx="34" ry="18" fill="#8faa8f" opacity=".30" transform="rotate(5 170 100)"/>
+    <path d="M10 10 Q80 60 140 130" stroke="#5a7a60" stroke-width="1.5" fill="none" opacity=".4"/>
+    <circle cx="185" cy="48" r="3.5" fill="#b89a5a" opacity=".55"/>
+    <circle cx="205" cy="62" r="2.2" fill="#b89a5a" opacity=".45"/>
+    <circle cx="218" cy="44" r="2.8" fill="#b89a5a" opacity=".4"/>
+    <circle cx="195" cy="78" r="1.8" fill="#b89a5a" opacity=".35"/>
+  </svg>
+  <svg class="hero-gold-dust" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="600" cy="120" r="3" fill="#b89a5a" opacity=".28"/>
+    <circle cx="720" cy="180" r="2" fill="#b89a5a" opacity=".2"/>
+    <circle cx="500" cy="200" r="2.5" fill="#b89a5a" opacity=".18"/>
+    <circle cx="820" cy="140" r="3.5" fill="#b89a5a" opacity=".18"/>
+    <circle cx="660" cy="740" r="2.8" fill="#b89a5a" opacity=".22"/>
+    <circle cx="780" cy="700" r="2" fill="#b89a5a" opacity=".18"/>
+    <circle cx="460" cy="720" r="3" fill="#b89a5a" opacity=".16"/>
+    <circle cx="860" cy="770" r="2.2" fill="#b89a5a" opacity=".2"/>
+    <circle cx="550" cy="80" r="1.8" fill="#c8aa6a" opacity=".22"/>
+    <circle cx="900" cy="200" r="1.5" fill="#b89a5a" opacity=".15"/>
+  </svg>
+  <div class="hero-content">
+    <p class="hero-pre">Save the Date</p>
+    <h1 class="hero-names">
+      Laura
+      <span class="hero-amp">&amp;</span>
+      Matteo
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-date">19 · 09 · 2026</p>
+  </div>
+</section>
+
+<section class="intro reveal" id="intro">
+  <div class="container container--narrow">
+    <p class="section-tag">Un messaggio</p>
+    <p class="intro-quote">
+      In molti ormai avevano perso le speranze… e invece eccoci qui. Dopo ben 14 anni di onorato servizio, dopo aver superato ogni possibile periodo di prova, dopo il termine ultimo del reso gratuito e dopo attente verifiche reciproche della "merce"... abbiamo finalmente deciso di fare il grande passo!
+    </p>
+    <p class="intro-sposamo">Ci sposiamo ❤️</p>
+    <p class="intro-quote">
+      E non potremmo immaginare questo giorno senza le persone che ci hanno accompagnato, sopportato e supportato in questi anni. Perciò preparate scarpe comode, voglia di festeggiare e qualche lacrimuccia strategica: ci piacerebbe avervi con noi per celebrare questo lieto evento!
+    </p>
+    <p class="intro-sig">Laura &amp; Matteo</p>
+  </div>
+</section>
+
+<section class="evento reveal" id="evento">
+  <div class="container">
+    <p class="section-tag">Dove e quando</p>
+    <div class="evento-grid">
+      <div class="evento-card">
+        <div class="evento-icon">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="10" rx="0.5"/>
+            <path d="M9.5 21v-5a2.5 2.5 0 0 1 5 0v5"/>
+            <polyline points="2 11 12 4 22 11"/>
+            <line x1="12" y1="4" x2="12" y2="1"/>
+            <line x1="10.5" y1="2.2" x2="13.5" y2="2.2"/>
+            <circle cx="12" cy="14" r="1.4"/>
+          </svg>
+        </div>
+        <p class="evento-tipo">Cerimonia</p>
+        <p class="evento-orario">16:00</p>
+        <p class="evento-luogo">Chiesa Santa Maria di Monserrato</p>
+        <p class="evento-indirizzo">Borgo Medievale di Tratalias</p>
+      </div>
+      <div class="evento-sep"></div>
+      <div class="evento-card">
+        <div class="evento-icon">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="6"/>
+            <circle cx="12" cy="13" r="3.8"/>
+            <line x1="6" y1="3" x2="6" y2="8"/>
+            <line x1="5" y1="3" x2="5" y2="6"/>
+            <line x1="7" y1="3" x2="7" y2="6"/>
+            <path d="M5 6 Q6 7.5 6 8"/>
+            <line x1="6" y1="8" x2="6" y2="21"/>
+            <path d="M18 3 C18 3 19 5 19 8 Q19 9.5 18 10 L18 21"/>
+          </svg>
+        </div>
+        <p class="evento-tipo">Ricevimento</p>
+        <p class="evento-orario">18:45</p>
+        <p class="evento-luogo">Is Paulis</p>
+        <p class="evento-indirizzo">Serdiana</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp reveal" id="rsvp">
+  <svg class="botanical botanical--l" viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="52" cy="36" rx="36" ry="20" fill="#fff" transform="rotate(-38 52 36)"/>
+    <ellipse cx="95" cy="58" rx="44" ry="22" fill="#fff" transform="rotate(-22 95 58)"/>
+    <ellipse cx="38" cy="78" rx="30" ry="17" fill="#fff" transform="rotate(-50 38 78)"/>
+    <ellipse cx="140" cy="72" rx="38" ry="20" fill="#fff" transform="rotate(-10 140 72)"/>
+    <ellipse cx="72" cy="108" rx="40" ry="21" fill="#fff" transform="rotate(-28 72 108)"/>
+  </svg>
+  <svg class="botanical botanical--r" viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="52" cy="36" rx="36" ry="20" fill="#fff" transform="rotate(-38 52 36)"/>
+    <ellipse cx="95" cy="58" rx="44" ry="22" fill="#fff" transform="rotate(-22 95 58)"/>
+    <ellipse cx="38" cy="78" rx="30" ry="17" fill="#fff" transform="rotate(-50 38 78)"/>
+    <ellipse cx="140" cy="72" rx="38" ry="20" fill="#fff" transform="rotate(-10 140 72)"/>
+    <ellipse cx="72" cy="108" rx="40" ry="21" fill="#fff" transform="rotate(-28 72 108)"/>
+  </svg>
+  <div class="container container--narrow">
+    <p class="section-tag section-tag--light">Parteciperai?</p>
+    <h2 class="section-title section-title--light">Facci sapere</h2>
+    <p class="rsvp-sub">Compila il modulo entro il <strong>[DATA LIMITE]</strong>.<br>Puoi anche scriverci direttamente su WhatsApp.</p>
+    <div class="rsvp-actions">
+      <a href="https://docs.google.com/forms/INSERIRE_LINK" target="_blank" class="btn-rsvp btn-rsvp--form">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        Compila il modulo
+      </a>
+      <a href="https://wa.me/39XXXXXXXXXX" target="_blank" class="btn-rsvp btn-rsvp--wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <p class="rsvp-note">Non puoi venire? Compilando il modulo puoi comunque salutarci ❤</p>
+  </div>
+</section>
+
+<section class="regalo reveal" id="regalo">
+  <div class="container container--narrow">
+    <p class="section-tag">Regalo di nozze</p>
+    <h2 class="section-title">Un pensiero per noi</h2>
+    <p class="regalo-intro">La vostra presenza è il dono più grande.<br>Se volete contribuire al nostro futuro insieme:</p>
+    <div class="regalo-box">
+      <div class="regalo-row">
+        <span class="regalo-label">Intestato a</span>
+        <span class="regalo-value">Nome Cognome</span>
+      </div>
+      <div class="regalo-row">
+        <span class="regalo-label">IBAN</span>
+        <span class="regalo-iban" id="ibanField">IT00 X000 0000 0000 0000 0000 000</span>
+      </div>
+      <div class="regalo-row">
+        <span class="regalo-label">Causale</span>
+        <span class="regalo-value">Regalo Laura &amp; Matteo</span>
+      </div>
+      <button class="btn-copy" id="copyIban">Copia IBAN</button>
+    </div>
+  </div>
+</section>
+
+<section class="info-pages reveal" id="info">
+  <div class="container">
+    <p class="section-tag" style="text-align:center">Informazioni utili</p>
+    <h2 class="section-title" style="text-align:center">Tutto quello che ti serve</h2>
+    <div class="info-pages-grid">
+      <a href="#" class="info-card">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        </div>
+        <h3 class="info-card-title">Programma</h3>
+        <p class="info-card-desc">La scaletta completa della giornata, ora per ora.</p>
+        <span class="info-card-cta">Scopri →</span>
+      </a>
+      <a href="#" class="info-card">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <h3 class="info-card-title">Come arrivare</h3>
+        <p class="info-card-desc">Indicazioni stradali, parcheggio e trasporti per le location.</p>
+        <span class="info-card-cta">Scopri →</span>
+      </a>
+      <a href="#" class="info-card">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="info-card-title">Dove dormire</h3>
+        <p class="info-card-desc">Hotel, B&amp;B e agriturismi selezionati nelle vicinanze.</p>
+        <span class="info-card-cta">Scopri →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="footer-names">Laura &amp; Matteo</p>
+  <p class="footer-date">19 · 09 · 2026</p>
+</footer>
+
+<script>
+// NAV BURGER
+const burger = document.getElementById('burger');
+const navMobile = document.getElementById('navMobile');
+if (burger && navMobile) {
+  burger.addEventListener('click', () => navMobile.classList.toggle('open'));
+  navMobile.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navMobile.classList.remove('open'))
+  );
+}
+
+// NAV SCROLL SHADOW
+const nav = document.getElementById('nav');
+if (nav) {
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+}
+
+// REVEAL ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// COPY IBAN
+const copyBtn = document.getElementById('copyIban');
+const ibanField = document.getElementById('ibanField');
+if (copyBtn && ibanField) {
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(ibanField.textContent.trim())
+      .then(() => {
+        copyBtn.textContent = 'Copiato ✓';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copia IBAN';
+          copyBtn.classList.remove('copied');
+        }, 2000);
+      })
+      .catch(() => {
+        const range = document.createRange();
+        range.selectNodeContents(ibanField);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      });
+  });
+}
+</script>
+</body>
+</html>

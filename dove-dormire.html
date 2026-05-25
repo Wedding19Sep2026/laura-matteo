@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dove dormire — Laura &amp; Matteo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lang-switch{display:flex;align-items:center;gap:4px;margin-left:1.5rem;flex-shrink:0}
+.lang-btn{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.1em;background:none;border:none;cursor:pointer;padding:4px 7px;border-radius:3px;color:var(--mid);transition:color .2s,background .2s;line-height:1}
+.lang-btn.active{color:var(--sage-dk);background:var(--sage-lt)}
+.lang-btn:hover:not(.active){color:var(--dark)}
+.lang-sep{font-size:10px;color:var(--border)}
+
+/* ── TRAVEL INFO ── */
+.travel-block{margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border)}
+.travel-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.travel-block-tag{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-dk);margin-bottom:.5rem}
+.travel-block-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:400;color:var(--dark);margin-bottom:.85rem;line-height:1.3}
+.travel-block-body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;font-weight:300;color:var(--mid);line-height:1.9}
+.travel-block-body strong{font-weight:400;color:var(--dark)}
+
+/* ── ZONE PILLS ── */
+.zone-list{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.zone-pill{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;border:1px solid var(--border);border-radius:20px;color:var(--sage-dk);background:#fff}
+
+/* ── STRUTTURE ── */
+.strutture-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:1.25rem}
+.struttura-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;gap:.4rem;transition:box-shadow .2s}
+.struttura-card:hover{box-shadow:0 4px 20px rgba(42,38,32,.07)}
+.struttura-tipo{font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.struttura-nome{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:400;color:var(--dark)}
+.struttura-dist{font-size:12px;font-weight:300;color:var(--mid)}
+.struttura-note{font-family:'Cormorant Garamond',Georgia,serif;font-size:.95rem;font-weight:300;font-style:italic;color:var(--mid);line-height:1.7;border-top:1px solid var(--border);padding-top:.75rem;margin-top:.25rem}
+.struttura-link{display:inline-flex;align-items:center;gap:5px;margin-top:.5rem;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--sage-dk);border-bottom:1px solid var(--sage-lt);padding-bottom:2px;align-self:flex-start;transition:color .2s,border-color .2s}
+.struttura-link:hover{color:var(--gold);border-color:var(--gold)}
+
+@media(max-width:600px){
+  .strutture-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">L &amp; M</a>
+    <ul class="nav-links">
+      <li><a href="index.html#evento" data-it="L'evento" data-en="The Event">L'evento</a></li>
+      <li><a href="index.html#rsvp">RSVP</a></li>
+      <li><a href="index.html#regalo" data-it="Regalo" data-en="Gift">Regalo</a></li>
+      <li><a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a></li>
+      <li><a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a></li>
+      <li><a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a></li>
+    </ul>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html#evento" data-it="L'evento" data-en="The Event">L'evento</a>
+    <a href="index.html#rsvp">RSVP</a>
+    <a href="index.html#regalo" data-it="Regalo" data-en="Gift">Regalo</a>
+    <a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a>
+    <a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a>
+    <a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a>
+    <div class="lang-switch" style="margin-left:0;margin-top:.5rem">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <img class="bot bot--tl" src="img/floral_br.png" alt="" aria-hidden="true">
+  <img class="bot bot--br" src="img/floral_br.png" alt="" aria-hidden="true">
+  <a href="index.html" class="page-hero-back" data-it="← Torna alla home" data-en="← Back to home">← Torna alla home</a>
+  <p class="section-tag" data-it="Ospitalità" data-en="Accommodation">Ospitalità</p>
+  <h1 class="section-title" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</h1>
+</div>
+
+<section class="page-section section reveal">
+  <div class="container container--narrow">
+
+    <!-- COME ARRIVARE -->
+    <div class="travel-block">
+      <p class="travel-block-tag" data-it="Il viaggio" data-en="Getting here">Il viaggio</p>
+      <h2 class="travel-block-title" data-it="Aeroporto di riferimento" data-en="Reference airport">Aeroporto di riferimento</h2>
+      <p class="travel-block-body" data-it="L'aeroporto di riferimento è <strong>Cagliari Elmas (CAG)</strong>, ben collegato con i principali scali italiani ed europei. Da lì, Cagliari centro è raggiungibile in circa 10 minuti in taxi o con il treno regionale." data-en="The closest airport is <strong>Cagliari Elmas (CAG)</strong>, well connected to major Italian and European hubs. From there, Cagliari city centre is about 10 minutes away by taxi or regional train.">
+        L'aeroporto di riferimento è <strong>Cagliari Elmas (CAG)</strong>, ben collegato con i principali scali italiani ed europei. Da lì, Cagliari centro è raggiungibile in circa 10 minuti in taxi o con il treno regionale.
+      </p>
+    </div>
+
+    <!-- DOVE DORMIRE CAGLIARI -->
+    <div class="travel-block">
+      <p class="travel-block-tag" data-it="Base consigliata" data-en="Recommended base">Base consigliata</p>
+      <h2 class="travel-block-title" data-it="Cagliari è la base ideale" data-en="Cagliari is the ideal base">Cagliari è la base ideale</h2>
+      <p class="travel-block-body" data-it="Vi consigliamo di scegliere Cagliari come base per il vostro soggiorno — una città bellissima, ricca di storia e ottima cucina, a circa 30 minuti di auto dalla location del ricevimento. Le zone più comode e piacevoli dove soggiornare sono:" data-en="We recommend basing yourself in Cagliari — a beautiful city, rich in history and great food, about 30 minutes by car from the reception venue. The most convenient and charming areas to stay in are:">
+        Vi consigliamo di scegliere Cagliari come base per il vostro soggiorno — una città bellissima, ricca di storia e ottima cucina, a circa 30 minuti di auto dalla location del ricevimento. Le zone più comode e piacevoli dove soggiornare sono:
+      </p>
+      <div class="zone-list">
+        <span class="zone-pill">Marina</span>
+        <span class="zone-pill">Stampace</span>
+        <span class="zone-pill">Villanova</span>
+        <span class="zone-pill">Castello</span>
+      </div>
+    </div>
+
+    <!-- SERDIANA E DOLIANOVA -->
+    <div class="travel-block">
+      <p class="travel-block-tag" data-it="Vicino al ricevimento" data-en="Near the venue">Vicino al ricevimento</p>
+      <h2 class="travel-block-title" data-it="Serdiana e Dolianova" data-en="Serdiana and Dolianova">Serdiana e Dolianova</h2>
+      <p class="travel-block-body" data-it="Per chi preferisce restare più vicino alla location del ricevimento, i comuni di Serdiana e Dolianova si trovano a pochi minuti da Is Paulis. Si tratta di centri piccoli con opzioni di alloggio molto limitate." data-en="For those who prefer to stay closer to the reception venue, the towns of Serdiana and Dolianova are just a few minutes from Is Paulis. These are small villages with very limited accommodation options.">
+        Per chi preferisce restare più vicino alla location del ricevimento, i comuni di Serdiana e Dolianova si trovano a pochi minuti da Is Paulis. Si tratta di centri piccoli con opzioni di alloggio molto limitate.
+      </p>
+    </div>
+
+    <!-- NOTA FINALE -->
+    <div class="travel-block">
+      <p class="travel-block-body" style="text-align:center" data-it="Per qualsiasi domanda siamo disponibili su WhatsApp." data-en="For any questions, feel free to reach us on WhatsApp.">
+        Per qualsiasi domanda siamo disponibili su WhatsApp.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+    <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+    <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  </svg>
+  <p class="footer-names">Laura &amp; Matteo</p>
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+    <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+    <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  </svg>
+  <p class="footer-date" data-it="19 SETTEMBRE 2026" data-en="19th SEPTEMBER 2026">19 SETTEMBRE 2026</p>
+</footer>
+
+<script src="main.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

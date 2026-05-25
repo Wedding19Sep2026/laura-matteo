@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura &amp; Matteo — Save the Date</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/thin/style.css">
+<style>
+/* ── LANG SWITCHER ── */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 1.5rem;
+  flex-shrink: 0;
+}
+.lang-btn {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 3px;
+  color: var(--mid);
+  transition: color .2s, background .2s;
+  line-height: 1;
+}
+.lang-btn.active {
+  color: var(--sage-dk);
+  background: var(--sage-lt);
+}
+.lang-btn:hover:not(.active) { color: var(--dark); }
+.lang-sep { font-size: 10px; color: var(--border); }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">L &amp; M</a>
+    <ul class="nav-links">
+      <li><a href="#evento" data-it="L'evento" data-en="The Event">L'evento</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+      <li><a href="#regalo" data-it="Regalo" data-en="Gift">Regalo</a></li>
+      <li><a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a></li>
+      <li><a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a></li>
+      <li><a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a></li>
+    </ul>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btnIT" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#evento" data-it="L'evento" data-en="The Event">L'evento</a>
+    <a href="#rsvp">RSVP</a>
+    <a href="#regalo" data-it="Regalo" data-en="Gift">Regalo</a>
+    <a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a>
+    <a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a>
+    <a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a>
+    <div class="lang-switch" style="margin-left:0;margin-top:.5rem">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img class="bot bot--tl" src="img/floral_br.png" alt="" aria-hidden="true">
+  <img class="bot bot--br" src="img/floral_br.png" alt="" aria-hidden="true">
+  <svg class="hero-gold-dust" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="600" cy="120" r="3" fill="#b89a5a" opacity=".28"/>
+    <circle cx="720" cy="180" r="2" fill="#b89a5a" opacity=".2"/>
+    <circle cx="500" cy="200" r="2.5" fill="#b89a5a" opacity=".18"/>
+    <circle cx="820" cy="140" r="3.5" fill="#b89a5a" opacity=".18"/>
+    <circle cx="660" cy="740" r="2.8" fill="#b89a5a" opacity=".22"/>
+    <circle cx="780" cy="700" r="2" fill="#b89a5a" opacity=".18"/>
+    <circle cx="460" cy="720" r="3" fill="#b89a5a" opacity=".16"/>
+    <circle cx="860" cy="770" r="2.2" fill="#b89a5a" opacity=".2"/>
+    <circle cx="550" cy="80" r="1.8" fill="#c8aa6a" opacity=".22"/>
+    <circle cx="900" cy="200" r="1.5" fill="#b89a5a" opacity=".15"/>
+  </svg>
+  <div class="hero-content">
+    <p class="hero-pre">Save the Date</p>
+    <svg class="hero-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8"/>
+          <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.85"/>
+          <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8"/>
+        </svg>
+    <h1 class="hero-names">
+      Laura
+      <span class="hero-amp">&amp;</span>
+      Matteo
+    </h1>
+    <svg class="hero-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8"/>
+          <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.85"/>
+          <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8"/>
+        </svg>
+    <p class="hero-date" data-it="19 SETTEMBRE 2026" data-en="19th SEPTEMBER 2026">19 SETTEMBRE 2026</p>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro reveal" id="intro">
+  <div class="container container--narrow">
+    <p class="intro-quote" data-it='In molti ormai avevano perso le speranze… e invece eccoci qui. Dopo ben 14 anni di onorato servizio, dopo aver superato ogni possibile periodo di prova, dopo il termine ultimo del reso gratuito e dopo attente verifiche reciproche della "merce"... abbiamo finalmente deciso di fare il grande passo!' data-en="Many had long given up hope… and yet, here we are. After 14 years of honorable service, having passed every possible trial period, well past the free returns window, and following a mutual inspection of goods... we have finally decided to tie the knot!">
+      In molti ormai avevano perso le speranze… e invece eccoci qui. Dopo ben 14 anni di onorato servizio, dopo aver superato ogni possibile periodo di prova, dopo il termine ultimo del reso gratuito e dopo attente verifiche reciproche della "merce"... abbiamo finalmente deciso di fare il grande passo!
+    </p>
+    <p class="intro-sposamo" data-it="Ci sposiamo <svg class=&quot;intro-heart&quot; viewBox=&quot;0 0 24 20&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;><path d=&quot;M12 18 C12 18 2 11 2 5.5 C2 2.9 4.1 1 6.5 1 C8.1 1 9.5 1.8 10.2 3 L12 5.5 L13.8 3 C14.5 1.8 15.9 1 17.5 1 C19.9 1 22 2.9 22 5.5 C22 11 12 18 12 18Z&quot; fill=&quot;#6b8f73&quot; opacity=&quot;0.85&quot;/></svg>" data-en="We're getting married <svg class=&quot;intro-heart&quot; viewBox=&quot;0 0 24 20&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;><path d=&quot;M12 18 C12 18 2 11 2 5.5 C2 2.9 4.1 1 6.5 1 C8.1 1 9.5 1.8 10.2 3 L12 5.5 L13.8 3 C14.5 1.8 15.9 1 17.5 1 C19.9 1 22 2.9 22 5.5 C22 11 12 18 12 18Z&quot; fill=&quot;#6b8f73&quot; opacity=&quot;0.85&quot;/></svg>">Ci sposiamo <svg class="intro-heart" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 18 C12 18 2 11 2 5.5 C2 2.9 4.1 1 6.5 1 C8.1 1 9.5 1.8 10.2 3 L12 5.5 L13.8 3 C14.5 1.8 15.9 1 17.5 1 C19.9 1 22 2.9 22 5.5 C22 11 12 18 12 18Z" fill="#6b8f73" opacity="0.85"/></svg></p>
+    <p class="intro-quote" data-it="E non potremmo immaginare questo giorno senza le persone che ci hanno accompagnato, sopportato e supportato in questi anni. Perciò preparate scarpe comode, voglia di festeggiare e qualche lacrimuccia strategica: ci piacerebbe avervi con noi per celebrare questo lieto evento!" data-en="And we couldn't imagine this day without the people who have walked alongside us, put up with us, and cheered us on all these years. So pack your comfy shoes, your party spirit, and a strategically placed tissue — we would love to have you with us to celebrate!">
+      E non potremmo immaginare questo giorno senza le persone che ci hanno accompagnato, sopportato e supportato in questi anni. Perciò preparate scarpe comode, voglia di festeggiare e qualche lacrimuccia strategica: ci piacerebbe avervi con noi per celebrare questo lieto evento!
+    </p>
+    <p class="intro-sig">Laura &amp; Matteo</p>
+  </div>
+</section>
+
+<!-- EVENTO -->
+
+<section class="evento reveal" id="evento">
+  <div class="container">
+    <p class="section-tag" data-it="Dove e quando" data-en="Where &amp; When">Dove e quando</p>
+    <div class="evento-grid">
+      <div class="evento-card">
+        <a href="come-arrivare.html" class="evento-icon" aria-label="Come arrivare">
+          <i class="ph-thin ph-church" style="font-size:44px" aria-hidden="true"></i>
+        </a>
+        <p class="evento-tipo" data-it="Cerimonia" data-en="Ceremony">Cerimonia</p>
+        <p class="evento-orario">16:00</p>
+        <p class="evento-luogo">Chiesa Santa Maria di Monserrat</p>
+        <p class="evento-indirizzo" data-it="Borgo Medievale di Tratalias" data-en="Medieval Village of Tratalias">Borgo Medievale di Tratalias</p>
+      </div>
+      <div class="evento-sep"></div>
+      <div class="evento-card">
+        <a href="come-arrivare.html" class="evento-icon" aria-label="Come arrivare">
+          <i class="ph-thin ph-confetti" style="font-size:44px" aria-hidden="true"></i>
+        </a>
+        <p class="evento-tipo" data-it="Ricevimento" data-en="Reception">Ricevimento</p>
+        <p class="evento-orario">18:45</p>
+        <p class="evento-luogo">Is Paulis</p>
+        <p class="evento-indirizzo">Serdiana</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+
+<section class="rsvp reveal" id="rsvp">
+  <div class="container container--narrow">
+    <p class="section-tag section-tag--light" data-it="RSVP" data-en="RSVP">RSVP</p>
+    <h2 class="section-title section-title--light" data-it="Festeggerai con noi?" data-en="Will you celebrate with us?">Festeggerai con noi?</h2>
+    <p class="rsvp-sub" data-it="Conferma la tua presenza entro il<br><strong>31 Luglio 2026</strong>." data-en="Confirm your attendance by<br><strong>31st July 2026</strong>.">
+      Conferma la tua presenza entro il<br><strong>31 Luglio 2026</strong>.
+    </p>
+    <div class="rsvp-actions">
+      <a href="https://forms.gle/XH4dcneid77VnZuLA" target="_blank" class="btn-rsvp btn-rsvp--si">
+        <span data-it="Sì, ci sarò! <span class='rsvp-heart'>♥</span>" data-en="Yes, I'll be there! <span class='rsvp-heart'>♥</span>">Sì, ci sarò! <span class="rsvp-heart">♥</span></span>
+      </a>
+      <a href="https://forms.gle/XH4dcneid77VnZuLA" target="_blank" class="btn-rsvp btn-rsvp--no">
+        <span data-it="No, purtroppo no" data-en="No, I can't make it">No, purtroppo no</span>
+      </a>
+    </div>
+    <p class="rsvp-note" data-it="Non sei tecnologico?<br>Chiamaci o scrivici su WhatsApp" data-en="Not tech-savvy?<br>Call us or message us on WhatsApp">
+      Non sei tecnologico?<br>Chiamaci o scrivici su WhatsApp
+    </p>
+    <div class="rsvp-wa-btns">
+      <a href="https://wa.me/393496947659" target="_blank" class="btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Laura
+      </a>
+      <a href="https://wa.me/393479514981" target="_blank" class="btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Matteo
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REGALO -->
+
+<section class="regalo reveal" id="regalo">
+  <div class="container container--narrow">
+    <p class="section-tag" data-it="Regalo di nozze" data-en="Wedding gift">Regalo di nozze</p>
+    <h2 class="section-title" data-it="Un pensiero per noi" data-en="A thought for us">Un pensiero per noi</h2>
+    <p class="regalo-intro">
+      <span class="lang-it">Il regalo più bello sarà festeggiare<br>insieme a voi <span class="regalo-heart">♥</span><br>Ma dopo mesi di preparativi e decisioni importantissime tipo 'avorio o panna?', avremo bisogno urgente di una vacanza!<br>La destinazione l'abbiamo già scelta… ora ci manca solo la benzina per arrivarci.<br>Promettiamo di spendere tutto con grande responsabilità… o almeno con vista mare!</span>
+      <span class="lang-en" style="display:none">The best gift will be celebrating together with you <span class="regalo-heart">♥</span><br>…but after months of preparations and crucial decisions like 'ivory or cream?', we'll urgently need a holiday!<br>We've already chosen the destination… we just need the fuel to get there.<br>We promise to spend it all very responsibly… or at least with a sea view.</span>
+    </p>
+    <p class="regalo-grazie">
+      <span class="lang-it">Grazie <span class="regalo-heart">♥</span></span>
+      <span class="lang-en" style="display:none">Thank you <span class="regalo-heart">♥</span></span>
+    </p>
+    <div class="regalo-box">
+      <div class="regalo-box-corner regalo-box-corner--tl"></div>
+      <div class="regalo-box-corner regalo-box-corner--tr"></div>
+      <div class="regalo-box-corner regalo-box-corner--bl"></div>
+      <div class="regalo-box-corner regalo-box-corner--br"></div>
+      <div class="regalo-row">
+        <span class="regalo-label" data-it="Beneficiario" data-en="Beneficiary">Beneficiario</span>
+        <span class="regalo-value">Laura Diana &amp; Matteo Pala</span>
+      </div>
+      <div class="regalo-row">
+        <span class="regalo-label">IBAN</span>
+        <span class="regalo-iban" id="ibanField">IT27O0366901600234045587059</span>
+      </div>
+      <div class="regalo-row">
+        <span class="regalo-label">BIC/SWIFT</span>
+        <span class="regalo-iban">REVOITM2</span>
+      </div>
+      <button class="btn-copy" id="copyIban" data-it="Copia IBAN" data-en="Copy IBAN">Copia IBAN</button>
+    </div>
+  </div>
+</section>
+
+<!-- INFO PAGES -->
+<section class="info-pages reveal">
+  <div class="container">
+    <p class="section-tag" style="text-align:center" data-it="Informazioni utili" data-en="Useful info">Informazioni utili</p>
+    <h2 class="section-title" style="text-align:center" data-it="Tutto quello che ti serve" data-en="Everything you need">Tutto quello che ti serve</h2>
+    <div class="info-pages-grid">
+      <a href="programma.html" class="info-card">
+        <div class="info-card-icon" aria-hidden="true"><i class="ph-thin ph-list" style="font-size:32px"></i></div>
+        <h3 class="info-card-title" data-it="Programma" data-en="Schedule">Programma</h3>
+        <span class="info-card-cta" data-it="Scopri →" data-en="View →">Scopri →</span>
+      </a>
+      <a href="come-arrivare.html" class="info-card">
+        <div class="info-card-icon" aria-hidden="true"><i class="ph-thin ph-map-pin" style="font-size:32px"></i></div>
+        <h3 class="info-card-title" data-it="Come arrivare" data-en="Getting There">Come arrivare</h3>
+        <span class="info-card-cta" data-it="Scopri →" data-en="View →">Scopri →</span>
+      </a>
+      <a href="dove-dormire.html" class="info-card">
+        <div class="info-card-icon" aria-hidden="true"><i class="ph-thin ph-moon" style="font-size:32px"></i></div>
+        <h3 class="info-card-title" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</h3>
+        <span class="info-card-cta" data-it="Scopri →" data-en="View →">Scopri →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+  <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+</svg>
+  <p class="footer-names">Laura &amp; Matteo</p>
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+  <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+</svg>
+  <p class="footer-date" data-it="19 SETTEMBRE 2026" data-en="19th SEPTEMBER 2026">19 SETTEMBRE 2026</p>
+</footer>
+
+<script src="main.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

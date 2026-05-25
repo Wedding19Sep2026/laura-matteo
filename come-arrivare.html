@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Come arrivare — Laura &amp; Matteo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.lang-switch{display:flex;align-items:center;gap:4px;margin-left:1.5rem;flex-shrink:0}
+.lang-btn{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.1em;background:none;border:none;cursor:pointer;padding:4px 7px;border-radius:3px;color:var(--mid);transition:color .2s,background .2s;line-height:1}
+.lang-btn.active{color:var(--sage-dk);background:var(--sage-lt)}
+.lang-btn:hover:not(.active){color:var(--dark)}
+.lang-sep{font-size:10px;color:var(--border)}
+
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:3rem}
+.location-card{background:#fff;border:1px solid rgba(168,137,78,.2);border-radius:10px;padding:1.75rem;display:flex;flex-direction:column;gap:.5rem;transition:box-shadow .2s}
+.location-card:hover{box-shadow:0 4px 20px rgba(42,38,32,.07)}
+.location-tipo{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#3a5240}
+.location-nome{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:400;color:#2a2620;line-height:1.4;flex:1}
+.location-addr{font-size:13px;font-weight:300;color:#6b6050}
+.btn-maps-open{display:inline-flex;align-items:center;gap:6px;margin-top:.75rem;font-size:13px;font-weight:500;letter-spacing:.06em;color:#3a5240;border-bottom:1px solid #b8cebb;padding-bottom:2px;transition:color .2s,border-color .2s;align-self:flex-start}
+.btn-maps-open:hover{color:#7a6030;border-color:#a8894e}
+
+.map-section{background:var(--warm);padding:4.5rem 0}
+.map-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.map-cta{display:inline-flex;align-items:center;gap:8px;font-family:'Jost',sans-serif;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#3a5240;padding:.85rem 1.5rem;border-radius:4px;white-space:nowrap;flex-shrink:0;transition:background .2s}
+.map-cta:hover{background:#6b8f73}
+.map-embed{width:100%;height:420px;border-radius:10px;overflow:hidden;border:1px solid rgba(168,137,78,.2)}
+.map-embed iframe{width:100%;height:100%;border:none;display:block}
+.map-note{margin-top:1rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1rem;font-weight:300;font-style:italic;color:#6b6050;text-align:center}
+
+.info-block{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(168,137,78,.15)}
+.info-block:last-child{border-bottom:none;margin-bottom:0}
+.info-block-title{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#a8894e;margin-bottom:.75rem}
+.info-block-text{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;font-weight:300;color:#6b6050;line-height:1.85}
+
+@media(max-width:600px){
+  .location-grid{grid-template-columns:1fr}
+  .map-embed{height:300px}
+  .map-header{flex-direction:column}
+  .map-cta{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">L &amp; M</a>
+    <ul class="nav-links">
+      <li><a href="index.html#evento" data-it="L'evento" data-en="The Event">L'evento</a></li>
+      <li><a href="index.html#rsvp">RSVP</a></li>
+      <li><a href="index.html#regalo" data-it="Regalo" data-en="Gift">Regalo</a></li>
+      <li><a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a></li>
+      <li><a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a></li>
+      <li><a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a></li>
+    </ul>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html#evento" data-it="L'evento" data-en="The Event">L'evento</a>
+    <a href="index.html#rsvp">RSVP</a>
+    <a href="index.html#regalo" data-it="Regalo" data-en="Gift">Regalo</a>
+    <a href="programma.html" data-it="Programma" data-en="Schedule">Programma</a>
+    <a href="come-arrivare.html" data-it="Come arrivare" data-en="Getting There">Come arrivare</a>
+    <a href="dove-dormire.html" data-it="Dove dormire" data-en="Where to Stay">Dove dormire</a>
+    <div class="lang-switch" style="margin-left:0;margin-top:.5rem">
+      <button class="lang-btn active" onclick="setLang('it')">IT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <img class="bot bot--tl" src="img/floral_br.png" alt="" aria-hidden="true">
+  <img class="bot bot--br" src="img/floral_br.png" alt="" aria-hidden="true">
+  <a href="index.html" class="page-hero-back" data-it="← Torna alla home" data-en="← Back to home">← Torna alla home</a>
+  <p class="section-tag" data-it="Logistica" data-en="Getting Around">Logistica</p>
+  <h1 class="section-title" data-it="Come arrivare" data-en="Getting There">Come arrivare</h1>
+</div>
+
+<section class="page-section section reveal">
+  <div class="container">
+    <p class="section-tag" data-it="Le location" data-en="The Venues">Le location</p>
+    <div class="location-grid">
+      <div class="location-card">
+        <p class="location-tipo" data-it="Cerimonia" data-en="Ceremony">Cerimonia</p>
+        <p class="location-nome">Chiesa Santa Maria di Monserrat</p>
+        <p class="location-addr" data-it="Borgo Medievale di Tratalias, CI" data-en="Medieval Village of Tratalias, CI">Borgo Medievale di Tratalias, CI</p>
+        <a href="https://maps.google.com/?q=Borgo+di+Tratalias,+Tratalias+Vecchia,+09010+CI" target="_blank" class="btn-maps-open">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span data-it="Apri in Maps" data-en="Open in Maps">Apri in Maps</span>
+        </a>
+      </div>
+      <div class="location-card">
+        <p class="location-tipo" data-it="Ricevimento" data-en="Reception">Ricevimento</p>
+        <p class="location-nome">Is Paulis</p>
+        <p class="location-addr">Località Is Paulis, SS387 km 22, Serdiana, CA</p>
+        <a href="https://maps.google.com/?q=ISPAULIS,+Localit%C3%A0+Is+Paulis+s.s.387,+km+22,+900,+09040+Serdiana+CA" target="_blank" class="btn-maps-open">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span data-it="Apri in Maps" data-en="Open in Maps">Apri in Maps</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section reveal">
+  <div class="container">
+    <div class="map-header">
+      <div class="map-header-text">
+        <p class="section-tag" data-it="Percorso" data-en="Route">Percorso</p>
+        <h2 class="section-title" style="margin-bottom:.25rem" data-it="Dalla cerimonia al ricevimento" data-en="From the ceremony to the reception">Dalla cerimonia al ricevimento</h2>
+        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;font-weight:300;color:#6b6050;" data-it="Borgo Medievale di Tratalias → Is Paulis, Serdiana · circa 1h 20min" data-en="Medieval Village of Tratalias → Is Paulis, Serdiana · approx. 1h 20min">Borgo Medievale di Tratalias → Is Paulis, Serdiana · circa 1h 20min</p>
+      </div>
+      <a href="https://maps.app.goo.gl/UBLarUq6XoGYGv3b7" target="_blank" class="map-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span data-it="Apri in Google Maps" data-en="Open in Google Maps">Apri in Google Maps</span>
+      </a>
+    </div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d201316.89!2d8.6612917!3d39.2458354!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x12e70402a82d9049%3A0xdc4233329dbb8d9e!2sBorgo+di+Tratalias%2C+Tratalias+Vecchia%2C+09010+CI!3m2!1d39.0980737!2d8.5721415!4m5!1s0x12e74cf728efc0d1%3A0x37d59b53edf2f6be!2sISPAULIS%2C+Localit%C3%A0+Is+Paulis+s.s.387%2C+km+22%2C+900%2C+09040+Serdiana+CA!3m2!1d39.3971812!2d9.1478587!5e0!3m2!1sit!2sit!4v1715000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Percorso da Tratalias a Is Paulis"></iframe>
+    </div>
+    <p class="map-note" data-it="Toccate la mappa per interagire · Per la navigazione usate il tasto &quot;Apri in Google Maps&quot;" data-en="Tap the map to interact · For navigation use the &quot;Open in Google Maps&quot; button">Toccate la mappa per interagire · Per la navigazione usate il tasto "Apri in Google Maps"</p>
+  </div>
+</section>
+
+
+
+<footer class="footer">
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+  <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+</svg>
+  <p class="footer-names">Laura &amp; Matteo</p>
+  <svg class="footer-heart-line" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="0" y1="8" x2="88" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+  <path d="M100 12 C100 12 94 7 94 4.5 C94 2.5 95.8 1 97.8 1 C98.9 1 99.9 1.6 100 2.2 C100.1 1.6 101.1 1 102.2 1 C104.2 1 106 2.5 106 4.5 C106 7 100 12 100 12Z" fill="#c8b47a" opacity="0.7"/>
+  <line x1="112" y1="8" x2="200" y2="8" stroke="#c8b47a" stroke-width="0.8" opacity="0.6"/>
+</svg>
+  <p class="footer-date" data-it="19 SETTEMBRE 2026" data-en="19th SEPTEMBER 2026">19 SETTEMBRE 2026</p>
+</footer>
+<script src="main.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>
